@@ -55,7 +55,12 @@ export const navBarConfig: NavBarConfig = {
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/avatar-fractal-wide.jpg", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
 	name: "Utsav Ojha",
-	bio: "Systems Engineer. Applied ML/AI. Rust 🦀",
+	bio: "Systems Engineer. Applied ML/AI.",
+	bioIcons: [
+		{ name: "C", icon: "logos:c" },
+		{ name: "C++", icon: "logos:c-plusplus" },
+		{ name: "Python", icon: "logos:python" },
+	],
 	links: [
 		{
 			name: "GitHub",

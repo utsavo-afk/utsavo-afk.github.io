@@ -64,6 +64,7 @@ export type ProfileConfig = {
 	avatar?: string;
 	name: string;
 	bio?: string;
+	bioIcons?: { name: string; icon: string }[];
 	links: {
 		name: string;
 		url: string;

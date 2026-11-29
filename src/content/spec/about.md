@@ -1,9 +1,9 @@
 # About
 
-I'm Utsav Ojha, a systems engineer working on applied ML and AI. I write a lot of Rust.
+I'm Utsav Ojha, a systems engineer working on applied ML and AI. These days I mostly write C and C++.
 
 This blog is where I write about what I build and what I learn: systems work, putting ML and AI to
-use in real products, and Rust along the way.
+use in real products, and C, C++ and computer architecture along the way.
 
 ## Find me
 
