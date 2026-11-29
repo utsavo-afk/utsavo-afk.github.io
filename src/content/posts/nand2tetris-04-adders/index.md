@@ -2,6 +2,7 @@
 title: "Teaching gates to count: adders in nand2tetris Project 2"
 published: 2026-11-29
 description: "The first four chips of nand2tetris Project 2: HalfAdder, FullAdder, Add16 and Inc16, plus a carry wire I tried to reuse and an incrementer that decremented."
+image: ./ripple.png
 tags: [nand2tetris, Computer Architecture, Boolean Arithmetic, HDL]
 category: Learning
 draft: false
@@ -86,6 +87,8 @@ To add two 16-bit numbers, do what you'd do on paper: add column by column from 
 column. Bit 0 has no carry coming in, so it gets a `HalfAdder`. Bits 1 to 15 each get a `FullAdder` that takes the
 previous column's carry. This is called a **ripple-carry adder**, because the carry ripples from right to left.
 
+![Add16 as a ripple-carry chain: a HalfAdder for bit 0, FullAdders for bits 1 to 15, carries c1 to c15 between them, and c16 dropped](./ripple.png)
+
 ### Mistake: one carry wire for everything
 
 My first try had the right shape but the wrong wiring:
@@ -102,6 +105,8 @@ I was thinking of `temp` like a variable in a loop, overwritten on each step. Bu
 [last time](/posts/nand2tetris-03-multi-way-chips/#mistake-1-one-wire-one-driver): **a wire can have only one
 driver**, and here three parts were all driving `temp`. It's worse than that, too. The second adder *reads* `temp`
 and *writes* `temp`, so its output would feed back into its own input.
+
+![First try: three adders all drive temp and two read it back; fixed: a separate wire c1, c2, c3 for each carry](./onecarry.png)
 
 In code, a loop runs the same instructions again and again, one step at a time. Hardware doesn't do steps. All 16
 adders exist at once, and each one needs its own wire to the next:
@@ -162,6 +167,8 @@ side, and any input bits you don't connect default to 0:
 PARTS:
 Add16(a=in, b[0]=true, out=out);
 ```
+
+![b=true sets all 16 bits, which is −1; b[0]=true sets only bit 0, which is 1](./inc16-b.png)
 
 This makes `b = 0000000000000001`. Nothing else is needed: the carry chain inside `Add16` handles cases like
 `0111 + 0001 = 1000` by itself.
